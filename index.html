@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atelier de Wiam</title>
+    <link rel="stylesheet" href="atelier.css">
+</head>
+
+<body>
+    <header>
+        <h1>Sandwich Mission</h1>
+
+        <section id="bienvenu">
+            <p>
+                Soyez le bienvenu dans l'atelier de Wiam!
+                Suivez les consignes de Monsieur Moustache
+                et créez ton sandwich !
+            </p>
+        </section>
+
+
+
+
+        <section id="MrMoustache">
+            <div class="chef">
+                <div class="toque"></div>
+                <div class="tete">
+                    <div class="yeux"></div>
+                    <div class="moustache"></div>
+                </div>
+            </div>
+            <p id="mess">Holaa petit chef !</p>
+        </section>
+
+    </header>
+
+    <main>
+        <section class="ingrédients" id="ingredients">
+            <h2>Tes ingrédients</h2>
+            <ul id="lesingredients">
+
+                <li data-nom="tomate">
+                    <div class="dessin tomate"></div>
+
+                    <p class="nom">Tomate</p>
+                    <div class="commandes">
+                        <button class="moins">−</button>
+                        <span class="quantite">0</span>
+                        <button class="plus">+</button>
+                    </div>
+                </li>
+
+                <li data-nom="oignon">
+                    <div class="dessin oignon"></div>
+                    <p class="nom">Oignon</p>
+                    <div class="commandes">
+                        <button class="moins">−</button>
+
+                        <span class="quantite">0</span>
+                        <button class="plus">+</button>
+                    </div>
+                </li>
+
+                <li data-nom="fromage">
+
+                    <div class="dessin fromage"></div>
+                    <p class="nom">Fromage</p>
+
+                    <div class="commandes">
+                        <button class="moins">−</button>
+                        <span class="quantite">0</span>
+                        <button class="plus">+</button>
+                    </div>
+                </li>
+
+                <li data-nom="laitue">
+                    <div class="dessin laitue">
+                        <div class="feuille gauche"></div>
+                        <div class="feuille droite"></div>
+                        <div class="feuille centre"></div>
+                    </div>
+
+                    <p class="nom">Laitue</p>
+
+                    <div class="commandes">
+                        <button class="moins">−</button>
+                        <span class="quantite">0</span>
+                        <button class="plus">+</button>
+                    </div>
+                </li>
+
+                <li data-nom="champignon">
+                    <div class="dessin champignon"></div>
+                    <p class="nom">Champignon</p>
+                    <div class="commandes">
+                        <button class="moins">−</button>
+                        <span class="quantite">0</span>
+                        <button class="plus">+</button>
+                    </div>
+
+
+                </li>
+
+                <li data-nom="steak">
+                    <div class="dessin steak"></div>
+                    <p class="nom">Steak</p>
+                    <div class="commandes">
+
+
+                        <button class="moins">−</button>
+
+                        <span class="quantite">0</span>
+                        <button class="plus">+</button>
+                    </div>
+                </li>
+
+                <li data-nom="poulet">
+                    <div class="dessin poulet"></div>
+
+                    <p class="nom">Poulet</p>
+                    <div class="commandes">
+
+                        <button class="moins">−</button>
+                        <span class="quantite">0</span>
+
+                        <button class="plus">+</button>
+                    </div>
+                </li>
+
+                <li data-nom="cornichon">
+                    <div class="dessin cornichon"></div>
+                    <p class="nom">Cornichon</p>
+
+                    <div class="commandes">
+                        <button class="moins">−</button>
+
+                        <span class="quantite">0</span>
+                        <button class="plus">+</button>
+                    </div>
+
+                </li>
+            </ul>
+
+
+        </section>
+
+        <section class="cuisine" id="sandwich">
+
+            <h2>Ton sandwich</h2>
+
+            <div id="painsup" class="pain"></div>
+
+            <div id="couches">
+                <p>Glisse un ingrédient ici ou clique sur +.</p>
+            </div>
+
+            <div id="paininf" class="pain"></div>
+
+            <button id="terminaison">Terminer mon sandwich</button>
+
+            <div id="ticket" hidden>
+                <h3>Recapitulatif</h3>
+                <ul id="recette"></ul>
+                <button id="missionbut">Jouer à Mission Sandwich</button>
+
+            </div>
+
+            <button id="recommencer">Recommencer</button>
+        </section>
+        
+    </main>
+    <section id="mission" hidden>
+            <h2>Mission Sandwich</h2>
+            <p>Vies : <span id="vies">❤️❤️❤️</span></p>
+            <p>Score : <span id="score">0</span></p>
+
+            <div id="tapis">
+                <div class="voie">
+                   <div id="joueur">🍔</div> 
+                </div>
+                <div class="voie"></div>
+                <div class="voie"></div>
+                <p id="etat-jeu"></p>
+            </div>
+           
+
+            <button id="retour">Retour à l'atelier</button>
+            <button id="rejouer" hidden>Rejouer</button>
+    </section>
+
+    <script src="atelier.js"></script>
+</body>
+
+</html>

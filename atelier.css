@@ -1,0 +1,797 @@
+body {
+    background-color: #f6dacc;
+    padding: 10px 14px 18px;
+    color: #603d36;
+    font-family: Georgia;
+}
+
+body::before {
+    content: "";
+    display: block;
+    height: 9px;
+    margin: -10px -14px 11px;
+    background: repeating-linear-gradient(
+        90deg,
+        #86513c 0 22px,
+        #fff4e7 22px 44px
+    );
+}
+
+header {
+    background-color: #fff4e7;
+    padding: 15px 20px;
+    border: 2px solid #86513c;
+    border-radius: 12px;
+    box-shadow: 4px 4px 0 #d7ae99;
+    margin-bottom: 12px;
+}
+
+main {
+    display: flex;
+    gap: 14px;
+    padding: 14px;
+    background-color: transparent;
+}
+
+#ingredients {
+    flex: 3;
+    border: 2px solid #86513c;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 4px 4px 0 #d7ae99;
+    background-color: #fff9ee;
+}
+
+#sandwich {
+    flex: 2;
+    background-color: #f1dfca;
+    border: 2px solid #86513c;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 4px 4px 0 #d7ae99;
+}
+
+#lesingredients {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+    gap: 12px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+#lesingredients li {
+    display: grid;
+    grid-template-rows: 85px auto auto;
+    justify-items: center;
+    align-items: center;
+    gap: 6px;
+    padding: 14px 8px;
+    background: #fffbf2;
+    border: 1px solid #d9bea7;
+    border-radius: 14px;
+}
+
+.nom {
+    margin: 0;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.commandes {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quantite {
+    min-width: 2ch;
+    text-align: center;
+}
+
+#lesingredients button {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #86513c;
+    color: white;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+#lesingredients button:hover {
+    background: #603d36;
+}
+
+
+.dessin {
+    width: 65px;
+    height: 65px;
+    position: relative;
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.dessin.tomate {
+    background: radial-gradient(circle at 35% 30%, #ff9b89, #df4034);
+    border: 3px solid darkred;
+    border-radius: 50%;
+}
+
+
+
+.dessin.tomate::before {
+    content: "";
+    position: absolute;
+    width: 34px;
+    height: 20px;
+    top: -8px;
+    left: 13px;
+    background-color: forestgreen;
+    clip-path: polygon(
+        50% 0%, 65% 35%, 100% 25%,
+        75% 60%, 90% 100%, 50% 75%,
+        10% 100%, 25% 60%, 0 25%,
+        35% 35%
+    );
+}
+
+.dessin.oignon {
+    background-color: #ead0ed;
+    border: 9px solid #a873b6;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 6px #c696d1;
+}
+
+.dessin.fromage {
+    background: linear-gradient(135deg, #ffe979, #ffd64d);
+    border: 3px solid #e8ad27;
+    border-radius: 8px;
+    transform: rotate(-10deg);
+}
+
+.dessin.fromage::before {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    top: 12px;
+    left: 12px;
+    background-color: #e7aa2b;
+    border-radius: 50%;
+    box-shadow: 27px 21px 0 -2px #e7aa2b;
+}
+
+.dessin.laitue {
+    position: relative;
+    width: 65px;
+    height: 65px;
+}
+
+.dessin.laitue .feuille {
+    position: absolute;
+    bottom: 6px;
+    width: 32px;
+    height: 46px;
+    box-sizing: border-box;
+    background-color: #85c45d;
+    border: 2px solid #43833e;
+    border-radius: 65% 40% 55% 35%;
+    transform-origin: center bottom;
+}
+
+.dessin.laitue .gauche {
+    left: 13px;
+    transform: rotate(-30deg);
+}
+
+.dessin.laitue .droite {
+    right: 13px;
+    transform: rotate(30deg);
+}
+
+.dessin.laitue .centre {
+    left: 17px;
+    height: 52px;
+    background-color: #a2d775;
+}
+
+.dessin.laitue .feuille::after {
+    content: "";
+    position: absolute;
+    left: 48%;
+    bottom: 5px;
+    width: 2px;
+    height: 65%;
+    background-color: #e0efab;
+    border-radius: 50%;
+}
+.dessin.champignon::before {
+    content: "";
+    position: absolute;
+    width: 65px;
+    height: 43px;
+    top: 2px;
+    left: 0;
+    background: linear-gradient(#d3ab85, #bc895f);
+    border: 2px solid #88603e;
+    border-radius: 50% 50% 15% 15%;
+    box-sizing: border-box;
+    z-index: 1;
+}
+
+.dessin.champignon::after {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 28px;
+    top: 35px;
+    left: 21px;
+    background-color: #ead3ac;
+    border: 2px solid #b99775;
+    border-radius: 5px;
+}
+
+.dessin.steak {
+    background: radial-gradient(circle, #a36a49, #80503a);
+    border: 3px solid #593322;
+    border-radius: 45%;
+}
+
+.dessin.steak::before {
+    content: "";
+    position: absolute;
+    width: 45px;
+    height: 30px;
+    top: 14px;
+    left: 8px;
+    background: repeating-linear-gradient(
+        160deg,
+        transparent 0 9px,
+        #593322 10px 13px
+    );
+}
+
+.dessin.poulet {
+    width: 52px;
+    height: 44px;
+    margin-right: 12px;
+    background: radial-gradient(
+        ellipse at 32% 28%,
+        #ffd08a 0%,
+        #e69a48 48%,
+        #b96629 100%
+    );
+    border: 2px solid #975526;
+    border-radius: 60% 55% 38% 45%;
+    transform: rotate(-28deg);
+}
+
+.dessin.poulet::before {
+    content: "";
+    position: absolute;
+    width: 17px;
+    height: 8px;
+    left: 47px;
+    top: 26px;
+    background-color: #fff1d4;
+    border: 2px solid #bd9971;
+    border-left: 0;
+    border-right: 0;
+}
+
+.dessin.poulet::after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    left: 61px;
+    top: 21px;
+    background-color: #fff1d4;
+    border: 2px solid #bd9971;
+    border-radius: 50%;
+    box-shadow:
+        0 9px 0 -2px #fff1d4,
+        0 9px 0 0 #bd9971;
+}
+
+.dessin.cornichon {
+    width: 35px;
+    height: 65px;
+    background: linear-gradient(90deg, #4e8b36, #a3c96c, #4e8b36);
+    border: 3px solid #396c2c;
+    border-radius: 45%;
+    transform: rotate(25deg);
+}
+
+.dessin.cornichon::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    background-image: radial-gradient(#376e2d 2px, transparent 3px);
+    background-size: 13px 13px;
+}
+
+.pain {
+    background-color: rgb(214, 149, 76);
+}
+
+#painsup,
+#paininf {
+    width: 230px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#painsup {
+    min-height: 50px;
+    border-radius: 18px 18px 3px 3px;
+}
+
+#paininf {
+    min-height: 30px;
+    border-radius: 3px 3px 18px 18px;
+}
+
+#couches {
+    width: 220px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#couches.vide {
+    min-height: 64px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    color: #765448;
+}
+
+#couches.survol {
+    outline: 2px dashed #86513c;
+    outline-offset: 2px;
+    background-color: #fff2cf;
+}
+
+.couche {
+    height: 20px;
+    border-radius: 10px;
+}
+
+.couche.tomate {
+    background-color: #df4034;
+}
+
+.couche.laitue {
+    background-color: #6cba5b;
+}
+
+.couche.fromage {
+    background-color: #ffd64d;
+}
+
+.couche.oignon {
+    background-color: #c696d1;
+}
+
+.couche.cornichon {
+    background-color: #6d9c3f;
+}
+
+.couche.poulet {
+    background-color: #d89a47;
+}
+
+.couche.champignon {
+    background-color: #bc895f;
+}
+
+.couche.steak {
+    background-color: #80503a;
+}
+
+#terminaison,
+#recommencer {
+    margin: 14px 3px 0;
+    padding: 10px 16px;
+    border: 1px solid #86513c;
+    border-radius: 9px;
+    font: inherit;
+    cursor: pointer;
+}
+
+#terminaison {
+    background: #86513c;
+    color: white;
+}
+
+#recommencer {
+    background: #fff9ee;
+    color: #603d36;
+}
+
+#MrMoustache {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+}
+
+.chef {
+    position: relative;
+    width: 110px;
+    height: 115px;
+    flex-shrink: 0;
+}
+
+.tete {
+    position: absolute;
+    width: 66px;
+    height: 65px;
+    background-color: #efb88c;
+    border: 3px solid black;
+    border-radius: 48%;
+    left: 22px;
+    top: 40px;
+}
+
+.toque {
+    position: absolute;
+    width: 78px;
+    height: 32px;
+    background-color: #fffdf6;
+    border: 3px solid #603d36;
+    border-radius: 55% 55% 12px 12px;
+    left: 16px;
+    top: 5px;
+}
+
+.yeux {
+    position: absolute;
+    top: 25px;
+    left: 15px;
+    width: 7px;
+    height: 7px;
+    background-color: black;
+    border-radius: 50%;
+    box-shadow: 27px 0 black;
+}
+
+.moustache {
+    position: absolute;
+    top: 39px;
+    left: 10px;
+    width: 46px;
+    height: 14px;
+}
+
+.moustache::before,
+.moustache::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 24px;
+    height: 12px;
+    background-color: #52392e;
+}
+
+.moustache::before {
+    left: 0;
+    border-radius: 90% 10% 80% 20%;
+    transform: rotate(-12deg);
+}
+
+.moustache::after {
+    right: 0;
+    border-radius: 10% 90% 20% 80%;
+    transform: rotate(12deg);
+}
+
+@media (max-width: 800px) {
+    main {
+        flex-direction: column;
+        gap: 16px;
+        padding: 0;
+    }
+}
+
+#mess {
+    background-color: #f1ddc6;
+    border: 2px solid #86513c;
+    border-radius: 15px;
+    padding: 10px 13px;
+    max-width: 220px;
+    font-size: 14px;
+}
+#lesingredients li {
+    background: transparent;
+    border: 0;
+    padding: 8px 4px;
+}
+
+#lesingredients .nom {
+    font-size: 14px;
+}
+
+#lesingredients button {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+}
+
+.commandes {
+    gap: 6px;
+}
+
+#lesingredients .dessin {
+    box-sizing: border-box;
+}
+#painsup,
+#paininf {
+    box-sizing: border-box;
+    width: 230px;
+    max-width: 100%;
+    margin: 0 auto;
+    border: 2px solid #a76c37;
+}
+
+#painsup {
+    position: relative;
+    height: 60px;
+    border-radius: 50% 50% 8px 8px / 90% 90% 8px 8px;
+    background: linear-gradient(#f2c781, #d99852);
+}
+
+#painsup::before {
+    content: "";
+    position: absolute;
+    top: 18px;
+    left: 25%;
+    width: 8px;
+    height: 3px;
+    border-radius: 50%;
+    background-color: #fff0c6;
+    box-shadow:
+        32px -6px #fff0c6,
+        64px 5px #fff0c6,
+        96px -2px #fff0c6,
+        18px 14px #fff0c6,
+        83px 16px #fff0c6;
+}
+
+#paininf {
+    height: 32px;
+    border-radius: 5px 5px 28px 28px;
+    background: linear-gradient(#f5d6a0 0 5px, #d69a57 5px, #bc7b3e);
+}
+
+#couches {
+    width: 218px;
+    max-width: 96%;
+    margin: 0 auto;
+    
+}
+
+.couche {
+    box-sizing: border-box;
+    height: 9px;
+    border: 1px solid #a76c37;
+    border-radius: 45% / 60%;
+}
+
+.couche.steak {
+    height: 14px;
+}
+
+.couche.fromage {
+    height: 6px;
+    border-radius: 3px;
+}
+
+.couche.laitue {
+    height: 8px;
+    border-radius: 25% 55% 30% 45%;
+}
+header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+        "titre   chef"
+        "accueil chef";
+    align-items: center;
+    column-gap: 24px;
+    row-gap: 6px;
+}
+
+header h1 {
+    grid-area: titre;
+    align-self: end;
+    margin: 0;
+}
+
+#bienvenu {
+    grid-area: accueil;
+    align-self: start;
+}
+
+#bienvenu p {
+    margin: 0;
+}
+
+#MrMoustache {
+    grid-area: chef;
+}
+
+@media (max-width: 800px) {
+    header {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "titre"
+            "accueil"
+            "chef";
+        row-gap: 10px;
+    }
+}
+
+@media (max-width: 600px) {
+    #lesingredients {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+#ticket {
+    box-sizing: border-box;
+    width: 230px;
+    max-width: 100%;
+    margin: 16px auto 0;
+    padding: 12px 16px;
+    background-color: #fffaf0;
+    border: 1px dashed #b68c70;
+    border-radius: 6px;
+    text-align: left;
+}
+
+#ticket h3 {
+    margin: 0 0 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #e2cbb6;
+    font-size: 16px;
+}
+
+#recette {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+#recette li {
+    padding: 3px 0;
+}
+[hidden] {
+    display: none !important;
+}
+
+
+#mission {
+    background-color: #fff9ee;
+    border: 2px solid #86513c;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+#tapis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    width: 100%;
+    max-width: none;
+    height: 70vh;
+    min-height: 400px;
+    margin: 25px auto;
+    padding: 12px;
+    background-color: #c5a99a;
+    border: 3px solid #86513c;
+    border-radius: 12px;
+    box-sizing: border-box;
+    position: relative;
+}
+
+
+#joueur {
+    font-size: 48px;
+    position: relative;
+    z-index: 2;
+}
+
+.voie {
+    background-color: #ead8c5;
+    border: 2px dashed #ac8a78;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: 15px;
+    position: relative;
+    overflow: hidden;
+}
+
+.obstacle {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 35px;
+    animation: descendre 3s linear forwards;
+    z-index: 1;
+}
+#missionbut,
+#retour,
+#rejouer {
+    background-color: #86513c;
+    color: white;
+    border: 1px solid #86513c;
+    border-radius: 9px;
+    padding: 10px 16px;
+    font: inherit;
+    cursor: pointer;
+}
+
+#missionbut {
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: 10px;
+    padding: 9px 6px;
+    font-size: 13px;
+}
+#mission h2 {
+    font-size: 28px;
+    margin: 10px 0 16px;
+}
+
+#vies,
+#score {
+    font-size: 22px;
+    font-weight: bold;
+    color: #86513c;
+}
+
+#etat-jeu {
+    font-size: 22px;
+    font-weight: bold;
+    color: #a04436;
+}
+@keyframes descendre {
+    from {
+        top: 10px;
+    }
+
+    to {
+        top: calc(100% - 50px);
+    }
+}
+
+#etat-jeu {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #fff9ee;
+    border: 3px solid #86513c;
+    border-radius: 15px;
+    padding: 25px;
+    width: 70%;
+    max-width: 350px;
+    box-sizing: border-box;
+    box-shadow: 5px 5px 0 #86513c;
+    color: #a04436;
+    font-size: 24px;
+    font-weight: bold;
+    z-index: 5;
+}
